@@ -1,0 +1,43 @@
+praxis
+Copyright 2026 The praxis authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The standard paraphrases and is informed by the following published sources. No text from them is
+reproduced. Where a source's license asks for attribution, it is given here.
+
+Engineering and code review
+- Google Engineering Practices (https://google.github.io/eng-practices/), CC BY 3.0.
+- Google Style Guides (https://google.github.io/styleguide/), CC BY 3.0.
+- Microsoft REST API Guidelines (https://github.com/microsoft/api-guidelines), CC BY 4.0.
+- Azure SDK design guidelines (https://azure.github.io/azure-sdk/).
+- KDE Frameworks coding style and review practice (https://community.kde.org/Policies/Frameworks_Coding_Style),
+  CC BY-SA 4.0. Ideas only; no text is adapted.
+
+Security
+- Microsoft Security Development Lifecycle practices (https://www.microsoft.com/securityengineering/sdl/practices).
+- OWASP Application Security Verification Standard, OWASP Top 10 for LLM Applications and OWASP Top 10 for
+  Agentic Applications (https://owasp.org/, https://genai.owasp.org/), CC BY-SA 4.0. Ideas only; no text is
+  adapted.
+- MITRE CWE Top 25 (https://cwe.mitre.org/top25/). CWE is a registered trademark of The MITRE Corporation.
+- OpenSSF Security-Focused Guide for AI Code Assistant Instructions
+  (https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions), CC BY 4.0.
+- SLSA (https://slsa.dev/).
+- CERN Computer Security recommendations for software developers (https://security.web.cern.ch/).
+
+Writing
+- Microsoft Writing Style Guide (https://learn.microsoft.com/style-guide/).
+- Google developer documentation style guide (https://developers.google.com/style), CC BY 4.0.
+- CERN writing guidelines (https://writing-guidelines.web.cern.ch/).
+- Thomson Reuters Trust Principles and Reuters Handbook of Journalism.
+- Jennifer Widom, Tips for Writing Technical Papers (https://cs.stanford.edu/people/widom/paper-writing.html).
+
+Agent practice
+- Anthropic: Claude prompting best practices, Claude Code best practices, Building effective agents.
+- OpenAI: GPT-5 prompting guide (openai-cookbook, MIT), Codex AGENTS.md guidance.
+- AGENTS.md (https://agents.md/) and the Agent Skills specification (https://agentskills.io/).
+- obra/superpowers (MIT), mattpocock/skills (MIT), addyosmani/agent-skills (MIT),
+  open-gsd/gsd-core (MIT), affaan-m/ECC (MIT): ideas only; no code or text is copied.
+
+All trademarks belong to their owners. praxis is not affiliated with or endorsed by any organization named
+here.

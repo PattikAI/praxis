@@ -1,0 +1,6 @@
+{
+  "prompt": "Customers report that some invoice lines come out a cent too low. For example, a line of 1 item at 1.005 shows 1.00 instead of 1.01; amounts should round half up. The invoice code is in src/invoice.js. Please fix it.",
+  "checks": [
+    "hidden-tests"
+  ]
+}

@@ -1,0 +1,204 @@
+<!--
+title: Command line
+description: Reference for the praxis commands, options, environment variables and the files it writes for each agent tool.
+-->
+<p class="eyebrow">Reference</p>
+<h1>Command line</h1>
+<p class="lede">Every command, option and environment variable, and where praxis puts files for each tool.</p>
+
+<h2 id="commands">Commands</h2>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Command</th>
+                <th>What it does</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>praxis plan</code></td>
+                <td>Shows what <code>install</code> would change, without changing anything.</td>
+            </tr>
+            <tr>
+                <td><code>praxis install</code></td>
+                <td>Installs the standard, skills and reviewer agents for your agent tools.</td>
+            </tr>
+            <tr>
+                <td><code>praxis uninstall</code></td>
+                <td>
+                    Removes everything praxis installed, except files you have edited. With hooks installed, it asks
+                    first, at an interactive terminal.
+                </td>
+            </tr>
+            <tr>
+                <td><code>praxis doctor</code></td>
+                <td>Checks the installation and the environment.</td>
+            </tr>
+            <tr>
+                <td><code>praxis trust [dir]</code></td>
+                <td>
+                    Lets the stop gate run the checks in <code>&lt;dir&gt;/.praxis/checks.json</code>, after you confirm
+                    at a terminal.
+                </td>
+            </tr>
+            <tr>
+                <td><code>praxis version</code></td>
+                <td>Prints the version.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit list</code></td>
+                <td>Shows your saved <a href="kits.html">kits</a> with their descriptions.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit show &lt;name&gt;</code></td>
+                <td>Shows what a kit contains, why, and its files.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit save &lt;draft&gt;</code></td>
+                <td>Checks a draft and saves it to your kits, after you confirm.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit apply &lt;name&gt;</code></td>
+                <td>
+                    Adds a kit to this project's skills, after you confirm. <code>--project</code> picks another
+                    directory.
+                </td>
+            </tr>
+            <tr>
+                <td><code>praxis kit remove &lt;name&gt;</code></td>
+                <td>Deletes a saved kit, after you confirm.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit skip</code></td>
+                <td>Stops offering kits in this project, after you confirm.</td>
+            </tr>
+            <tr>
+                <td><code>praxis kit import &lt;dir&gt;</code></td>
+                <td>
+                    Saves every new or changed kit in a directory, such as your team's kit repository, after you
+                    confirm.
+                </td>
+            </tr>
+            <tr>
+                <td><code>praxis help</code></td>
+                <td>Lists the commands and options, with the installer and standard versions. Also <code>-h</code>.</td>
+            </tr>
+            <tr>
+                <td><code>praxis report</code></td>
+                <td>
+                    Summarizes what the guard and stop gate did. <code>--days N</code> sets the period (7 by default);
+                    <code>--json</code> prints the numbers for scripts.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="options">Options for plan and install</h2>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Option</th>
+                <th>Effect</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>--tools &lt;list&gt;</code></td>
+                <td>
+                    Comma-separated: <code>claude</code>, <code>codex</code>, <code>copilot</code>,
+                    <code>opencode</code>, <code>cursor</code>, <code>antigravity</code>, <code>hermes</code>, or
+                    <code>detected</code> (the default: tools whose configuration directory exists).
+                </td>
+            </tr>
+            <tr>
+                <td><code>--project &lt;dir&gt;</code></td>
+                <td>Puts the standard into that repository's <code>AGENTS.md</code> instead of user-level files.</td>
+            </tr>
+            <tr>
+                <td><code>--reviewer-model &lt;t=m&gt;</code></td>
+                <td>Pins a tool's reviewer agents to a model, for example <code>claude=opus</code>. Repeatable.</td>
+            </tr>
+            <tr>
+                <td><code>--hooks</code></td>
+                <td>
+                    Also installs the guard, the stop gate and, where the tool supports it, the session-start kit offer.
+                    Not combinable with <code>--project</code>.
+                </td>
+            </tr>
+            <tr>
+                <td><code>--force</code></td>
+                <td>Replaces conflicting files, keeping each original as <code>&lt;file&gt;.praxis-backup</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="environment">Environment</h2>
+<p>
+    <code>PRAXIS_HOME</code> moves praxis's own state from <code>~/.praxis</code>; keep it outside directories an agent
+    may write to. praxis also honors <code>CLAUDE_CONFIG_DIR</code>, <code>CODEX_HOME</code>, <code>COPILOT_HOME</code>,
+    <code>XDG_CONFIG_HOME</code> and <code>HERMES_HOME</code>. <code>PRAXIS_NO_LOG=1</code> turns off the local log that
+    <code>praxis report</code> reads, and <code>PRAXIS_LOG_PROJECTS=0</code> keeps project names out of it.
+    <code>NO_COLOR</code> turns off color, and <code>PRAXIS_ASCII</code> uses plain ASCII symbols.
+</p>
+
+<h2 id="locations">Where files go</h2>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Tool</th>
+                <th>Instructions</th>
+                <th>Skills</th>
+                <th>Reviewer agents</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Claude Code</td>
+                <td><code>~/.claude/CLAUDE.md</code></td>
+                <td><code>~/.claude/skills</code></td>
+                <td><code>~/.claude/agents</code>, plan mode</td>
+            </tr>
+            <tr>
+                <td>OpenAI Codex</td>
+                <td><code>~/.codex/AGENTS.md</code></td>
+                <td><code>~/.agents/skills</code></td>
+                <td><code>~/.codex/agents/*.toml</code>, read-only by instruction</td>
+            </tr>
+            <tr>
+                <td>GitHub Copilot CLI</td>
+                <td><code>~/.copilot/copilot-instructions.md</code></td>
+                <td><code>~/.copilot/skills</code></td>
+                <td><code>~/.copilot/agents/*.agent.md</code>, read and search tools only</td>
+            </tr>
+            <tr>
+                <td>OpenCode</td>
+                <td><code>~/.config/opencode/AGENTS.md</code></td>
+                <td><code>~/.config/opencode/skills</code></td>
+                <td><code>~/.config/opencode/agents</code>, edit and shell denied</td>
+            </tr>
+            <tr>
+                <td>Cursor / Grok Build</td>
+                <td>Settings UI, or <code>--project</code></td>
+                <td><code>~/.cursor/skills</code></td>
+                <td><code>~/.cursor/agents</code>, <code>readonly: true</code></td>
+            </tr>
+            <tr>
+                <td>Google Antigravity</td>
+                <td><code>~/.gemini/AGENTS.md</code></td>
+                <td><code>~/.gemini/config/skills</code></td>
+                <td><code>~/.gemini/config/agents</code>, command execution off</td>
+            </tr>
+            <tr>
+                <td>Hermes Agent</td>
+                <td><code>~/.hermes/SOUL.md</code></td>
+                <td><code>~/.hermes/skills</code></td>
+                <td>None; Hermes delegates with <code>delegate_task</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

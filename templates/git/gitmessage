@@ -1,0 +1,21 @@
+
+
+# <type>(<scope>)!: <summary>
+#
+#   type     feat | fix | perf | refactor | docs | test | build | ci | chore | style | revert
+#   scope    optional area, for example fix(parser):
+#   !        a breaking change; explain it in a BREAKING CHANGE footer
+#   summary  imperative ("add", not "added"), no full stop, whole line 72 characters or fewer
+#
+# |<----------------------------- 72 characters ----------------------------->|
+#
+# Body, after one blank line: what changed and why, not how. The problem, the reasoning, the trade-offs.
+#
+# Footers, one per line, after one blank line:
+#   Fixes #123
+#   BREAKING CHANGE: <what breaks and how to migrate>
+#   Co-authored-by: Name <email>
+#   Signed-off-by: added by `git commit -s` where a project requires the DCO
+#
+# Use it with: git config --global commit.template /path/to/praxis/templates/git/gitmessage
+# Lines starting with '#' are removed. An empty message aborts the commit.

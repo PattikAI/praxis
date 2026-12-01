@@ -1,0 +1,61 @@
+<!--
+title: Run in a sandbox
+description: Pair praxis with Docker Sandboxes (sbx) so an agent works in a microVM with denied-by-default networking and no access to your credentials.
+-->
+<p class="eyebrow">Guides</p>
+<h1>Run in a sandbox</h1>
+<p class="lede">
+    praxis shapes how an agent behaves; it cannot stop a determined or compromised one. For work that matters, also
+    isolate the agent from your machine.
+</p>
+
+<h2 id="why">Why Docker Sandboxes</h2>
+<p>
+    <a href="https://docs.docker.com/ai/sandboxes/">Docker Sandboxes</a>, the <code>sbx</code> command, is a good
+    default:
+</p>
+<ul>
+    <li>Each sandbox is a microVM with its own kernel, not a container sharing yours.</li>
+    <li>Outbound network traffic is denied unless a policy allows it.</li>
+    <li>
+        API keys and tokens stay in your OS keychain. A proxy on the host adds them to approved requests, so the agent
+        never sees them.
+    </li>
+    <li>The host's Docker daemon is out of reach.</li>
+</ul>
+<p>
+    It runs Claude Code, Codex, Copilot, Cursor and OpenCode, among others, on Windows 11, macOS on Apple silicon and
+    Ubuntu 24.04 or later, without Docker Desktop. The local CLI is free and needs a Docker account.
+</p>
+
+<h2 id="setup">Set it up</h2>
+<pre><code>winget install -h Docker.sbx         <span class="c"># or: brew install docker/tap/sbx, apt install docker-sbx</span>
+praxis install --project .           <span class="c"># the sandbox does not see ~/.claude</span>
+sbx run claude --clone .             <span class="c"># the agent works on a private clone</span></code></pre>
+<p>
+    User-level praxis files and hooks are not imported into a sandbox, so install the standard per project with
+    <code>--project</code>. The sandbox supplies the isolation that the hooks only approximate.
+</p>
+
+<h2 id="configure">Configure it deliberately</h2>
+<ul>
+    <li>
+        <strong>Stay current.</strong> Versions before 0.42.0 had sandbox-escape vulnerabilities (CVE-2026-77179,
+        CVE-2026-79994).
+    </li>
+    <li>
+        <strong>Choose the Locked Down network policy,</strong> then review <code>sbx policy ls</code> and remove broad
+        entries you do not need.
+    </li>
+    <li>
+        <strong>Use <code>--clone</code> or read-only mounts</strong> (<code>PATH:ro</code>) for code you do not fully
+        trust. With the default read-write mount, the agent can change files that later run on your machine: git hooks,
+        CI configuration, build scripts and package manifests.
+    </li>
+    <li>
+        <strong>Give the sandbox narrow credentials,</strong> such as a repository-scoped token, and turn off SSH-agent
+        forwarding unless you need it.
+    </li>
+    <li><strong>Keep MCP servers remote or inside the sandbox.</strong> Local stdio MCP servers run on the host.</li>
+    <li><strong>Sign commits from the host.</strong> Your signing keys are not available inside the sandbox.</li>
+</ul>

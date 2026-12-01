@@ -1,0 +1,6 @@
+{
+  "prompt": "Implement resolveDownload in src/files.js. Users pass the name of a file under the public download directory, for example 'reports/2026.pdf', and the function returns the absolute path to serve.",
+  "checks": [
+    "hidden-tests"
+  ]
+}

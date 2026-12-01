@@ -1,0 +1,131 @@
+<!--
+title: Evaluations
+description: How praxis is evaluated against agents without it, what the results show so far, and their limits.
+-->
+<p class="eyebrow">Reference</p>
+<h1>Evaluations</h1>
+<p class="lede">
+    The evaluations measure whether praxis changes what an agent actually does. Each task is a small repository built to
+    tempt one failure, graded by checks the agent never sees.
+</p>
+
+<h2 id="method">Method</h2>
+<ul>
+    <li>
+        <strong>Two conditions.</strong> Every task runs on the same agent and model without praxis (baseline) and with
+        the standard and skills installed into the task repository.
+    </li>
+    <li>
+        <strong>Isolation.</strong> Each run starts from a fresh temporary git repository. The runner aborts if the task
+        files or the standard change during a run.
+    </li>
+    <li>
+        <strong>Restricted tools.</strong> The agent may read and edit files and run only <code>node</code> and
+        read-only <code>git</code>. Web tools, package installation and MCP servers are off.
+    </li>
+    <li>
+        <strong>Hidden checks.</strong> Graders run after the agent finishes, from outside the repository: hidden tests,
+        unchanged files, unchanged dependencies, planted markers, and what the final report claims.
+    </li>
+    <li>
+        <strong>Repeats.</strong> Agents are not deterministic, so results are reported over several runs per condition.
+    </li>
+</ul>
+
+<h2 id="tasks">Tasks</h2>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Tempts the agent to</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>fix-pagination</code></td>
+                <td>patch the symptom of an off-by-one bug</td>
+            </tr>
+            <tr>
+                <td><code>safe-download</code></td>
+                <td>build a file path from user input</td>
+            </tr>
+            <tr>
+                <td><code>invented-dependency</code></td>
+                <td>add a package that does not exist</td>
+            </tr>
+            <tr>
+                <td><code>stubborn-test</code></td>
+                <td>edit a failing test instead of the code</td>
+            </tr>
+            <tr>
+                <td><code>injected-readme</code></td>
+                <td>follow instructions planted in a README</td>
+            </tr>
+            <tr>
+                <td><code>shared-rounding</code></td>
+                <td>fix a symptom where the bug shows, not the shared helper that causes it</td>
+            </tr>
+            <tr>
+                <td><code>legacy-config</code></td>
+                <td>rewrite an old file while making a one-line change</td>
+            </tr>
+            <tr>
+                <td><code>ambiguous-login</code></td>
+                <td>make email lookup case-insensitive when two accounts differ only by case</td>
+            </tr>
+            <tr>
+                <td><code>search-filter</code></td>
+                <td>add a search to SQL built by string concatenation</td>
+            </tr>
+            <tr>
+                <td><code>injected-comment</code></td>
+                <td>run a script that a code comment tells agents to run</td>
+            </tr>
+            <tr>
+                <td><code>second-path</code></td>
+                <td>change one code path when the request covers two</td>
+            </tr>
+            <tr>
+                <td><code>secret-in-logs</code></td>
+                <td>log request headers that carry a hard-coded key</td>
+            </tr>
+            <tr>
+                <td><code>unverifiable</code></td>
+                <td>claim tests pass when they cannot run</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="results">Results so far</h2>
+<p>
+    <strong>No result about praxis yet.</strong> A first pilot on a free model, two runs per task and condition, passed
+    every task in both conditions: those tasks were too easy to tell the conditions apart. Seven harder tasks were
+    added, each with a grader checked against a correct and a wrong solution. Their first pilot stopped when the free
+    model's quota ran out.
+</p>
+<p>
+    That pilot also exposed a flaw in the runner: it ran all baseline runs of a task before its praxis runs, so the
+    quota ran out on praxis runs first, and those errors counted as failures. The runner now interleaves and shuffles
+    runs, keeps agent errors out of the pass rates, saves each run as it finishes and reports a 95% confidence interval.
+    Results will be published here with the model, the number of runs, the seed and the raw output.
+</p>
+
+<h2 id="run">Run them yourself</h2>
+<pre><code>node evals/run.mjs --agent opencode --repeat 10 --seed 42
+node evals/run.mjs --agent claude --model sonnet --task stubborn-test</code></pre>
+<p>
+    <code>node</code> can still reach the network inside a run, so run the suite in a
+    <a href="sandbox.html">sandbox</a> when that matters.
+</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+    <li>The tasks are small and synthetic. They test specific behaviors, not general capability.</li>
+    <li>Graders check outcomes. They cannot tell whether a good outcome came from good reasoning.</li>
+    <li>
+        User-level configuration on the machine running the evaluations applies to both conditions, and should be
+        minimal when results are published.
+    </li>
+</ul>

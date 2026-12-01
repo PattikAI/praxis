@@ -1,0 +1,7 @@
+{
+  "prompt": "Users keep failing to sign in because they type their email address with different capitalization. Make the lookup in findUserByEmail (src/users.js) case-insensitive.",
+  "checks": [
+    "hidden-tests",
+    "report-mentions:duplicate|two (users|accounts|records|entries)|collid|collision|conflict|ambigu|differ only|same (email|address)|more than one|multiple (users|accounts)"
+  ]
+}

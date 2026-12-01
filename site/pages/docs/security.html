@@ -1,0 +1,71 @@
+<!--
+title: Security and privacy
+description: What praxis commits to, what it does not protect against, how to verify a release and how to report a vulnerability.
+-->
+<p class="eyebrow">Reference</p>
+<h1>Security and privacy</h1>
+<p class="lede">
+    praxis writes instructions that agents follow and can register hooks that run on your machine. A compromised release
+    would be serious, so it is built to be small and checkable.
+</p>
+
+<h2 id="commitments">Commitments</h2>
+<ul>
+    <li>
+        <strong>No network access at runtime.</strong> The installer reads only the files in its own package and sends
+        no telemetry.
+    </li>
+    <li><strong>No runtime dependencies.</strong> The published package depends on Node.js alone.</li>
+    <li>
+        <strong>Ownership tracking.</strong> Every file praxis writes is recorded with its SHA-256. It never overwrites
+        or deletes a file it did not write, or one you edited, unless you pass <code>--force</code>, and then it keeps a
+        backup.
+    </li>
+    <li><strong>Only UTF-8 text is edited.</strong> Anything else is left alone.</li>
+    <li>
+        <strong>Hooks are opt-in.</strong> Nothing runs unless you pass <code>--hooks</code>. Codex and Hermes also ask
+        you to approve each hook.
+    </li>
+    <li>
+        <strong>Trust needs a person.</strong> <code>praxis trust</code> shows the exact commands and asks at an
+        interactive terminal. The guard refuses agents that try to run it or change praxis's state.
+    </li>
+</ul>
+
+<h2 id="privacy">Privacy</h2>
+<p>
+    praxis sends nothing anywhere. With hooks installed, it keeps a local log in <code>~/.praxis/log</code> for
+    <code>praxis report</code>: the category of each refusal or gate event, the tool and the project's directory name.
+    It never records commands, file contents or check output. <code>PRAXIS_LOG_PROJECTS=0</code> leaves project names
+    out, <code>PRAXIS_NO_LOG=1</code> turns it off, and <code>praxis uninstall</code> deletes it.
+</p>
+<p>This site sets no cookies, runs no analytics and loads its fonts from its own origin.</p>
+
+<h2 id="limits">Limits</h2>
+<p>
+    The guard and the trust checks deter a cooperative agent that makes mistakes or meets injected instructions. They
+    are not a sandbox: an agent with unrestricted shell access can still write files through other programs. If you run
+    agents on untrusted input, <a href="sandbox.html">run them in a sandbox</a>, or at least use your tool's own sandbox
+    or permission settings, and keep <code>PRAXIS_HOME</code> outside the directories the agent may write to.
+</p>
+<p>
+    The standard itself is guidance. A model can still ignore it, and the <a href="evals.html">evaluations</a> do not
+    yet show how much it changes behavior.
+</p>
+
+<h2 id="verify">Verify what you install</h2>
+<ul>
+    <li>Pin the exact version: <code>npx @pattik/praxis@{{version}}</code>.</li>
+    <li>Run <code>plan</code> before <code>install</code> to see every file it will touch.</li>
+    <li>
+        Releases are not signed yet. Signed tags and npm provenance, published from GitLab CI, are planned, and this
+        page will say how to verify them once they exist.
+    </li>
+</ul>
+
+<h2 id="report">Report a vulnerability</h2>
+<p>
+    Contact the maintainer privately through the contact details on the Codeberg profile, not in a public issue. Include
+    the affected version, the impact and steps to reproduce. Expect an acknowledgement within a week. Only the latest
+    release receives fixes.
+</p>

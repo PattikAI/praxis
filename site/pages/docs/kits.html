@@ -1,0 +1,107 @@
+<!--
+title: Kits
+description: Capture what worked in one project, such as a design system or house style, and add it to another project only when you choose to.
+-->
+<p class="eyebrow">Guides</p>
+<h1>Kits</h1>
+<p class="lede">
+    A kit carries what worked in one project to the next: a design system, a house style, a release process. It reaches
+    a new project only when you add it there.
+</p>
+
+<h2 id="what">What a kit is</h2>
+<p>
+    An Agent Skill plus a one-line description and a short summary, saved under <code>~/.praxis/kits</code>. The skill
+    states each decision with its reason, so a future agent can repeat what worked without rediscovering it. Kits hold
+    text only, stay small, and never load anywhere on their own.
+</p>
+
+<h2 id="capture">Capture one</h2>
+<p>
+    At the end of a project, ask your agent to capture a kit, for example "capture our design system as a kit called
+    studio-design". The <code>praxis-capture</code> skill drafts it in <code>.praxis/kit-drafts/studio-design</code>,
+    keeping the decisions you kept and leaving out project names, data and credentials. Read the draft, then save it at
+    your own terminal:
+</p>
+<pre><code>praxis kit save .praxis/kit-drafts/studio-design</code></pre>
+<p>
+    praxis checks the draft and shows you its summary, the skill's own text and a fingerprint, then asks before saving.
+    It writes exactly what it showed you, so a draft changed after you looked is never saved. Kits with symbolic links,
+    control characters or anything that looks like a key or token are refused; that last check covers common token
+    formats and is a safety net, not a guarantee.
+</p>
+
+<h2 id="offer">Get it offered in new projects</h2>
+<p>
+    With hooks installed in Claude Code, Codex, Copilot CLI or Antigravity, each new session tells the agent which of
+    your kits the project does not have yet, and the agent asks whether you want any. Nothing is added until you say so.
+    To stop the offer in a project:
+</p>
+<pre><code>praxis kit skip</code></pre>
+
+<h2 id="apply">Add it to a project</h2>
+<pre><code>praxis kit apply studio-design</code></pre>
+<p>
+    praxis shows what the kit contains and the files it will write, and asks first. It copies the skill into the
+    project's <code>.claude/skills</code> and <code>.agents/skills</code>, which Claude Code, Codex, Copilot, OpenCode,
+    Cursor and Antigravity read, and records it in <code>.praxis/kits.json</code>. Commit those to share the kit with
+    your team. A project's own skill of the same name is never overwritten without <code>--force</code>.
+</p>
+
+<h2 id="teams">Share kits with a team</h2>
+<p>
+    Keep your team's kits in a repository, one directory per kit, and have each member import them. praxis shows each
+    new or changed kit with its fingerprint and the start of its instructions, and asks first:
+</p>
+<pre><code>praxis kit import ./team-kits</code></pre>
+<p>
+    praxis never fetches anything itself. Fetch the repository at a pinned commit with git, or with a tool such as
+    <a href="https://codeberg.org/prove/ftch">ftch</a>, which can also require a signed commit.
+</p>
+<p>A project can recommend kits by name in <code>.praxis/kits.json</code>:</p>
+<pre><code>{ "recommended": ["team-style"] }</code></pre>
+<p>
+    The session-start offer then lists those kits first, and names any the user has not saved yet so they know to import
+    them.
+</p>
+
+<h2 id="manage">See and remove kits</h2>
+<pre><code>praxis kit list
+praxis kit show studio-design
+praxis kit remove studio-design</code></pre>
+<p>Projects that already have a kit keep their copy when you remove it from your store.</p>
+
+<h2 id="control">Who can do what</h2>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Action</th>
+                <th>Agent</th>
+                <th>You</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Draft a kit</td>
+                <td>Yes, with praxis-capture</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>Suggest a kit</td>
+                <td>Yes, when the offer appears</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>Save, import, apply, remove or skip kits</td>
+                <td>No: needs an interactive terminal, and the guard refuses it</td>
+                <td>Yes</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    The offer reaches Claude Code, Codex, Copilot CLI and Antigravity through a session-start hook. Cursor's
+    session-start context has open reports of not reaching the model, and OpenCode and Hermes have no equivalent yet;
+    with those, run <code>praxis kit list</code> yourself when you start a project.
+</p>

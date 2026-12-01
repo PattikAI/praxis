@@ -1,0 +1,79 @@
+<!--
+title: Get started
+description: Preview, install, check and remove praxis for the AI coding agents on your machine.
+-->
+<p class="eyebrow">Start</p>
+<h1>Get started</h1>
+<p class="lede">
+    Install praxis for the coding agents on this machine in about a minute, check that it worked, and remove it cleanly
+    if you change your mind.
+</p>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+    <li>Node.js 20.12 or later.</li>
+    <li>
+        At least one supported agent tool: Claude Code, OpenAI Codex, GitHub Copilot CLI, Cursor or Grok Build,
+        OpenCode, Google Antigravity or Hermes Agent.
+    </li>
+</ul>
+
+<h2 id="preview">1. Preview the changes</h2>
+<p><code>plan</code> lists every file praxis would create or change, and changes nothing.</p>
+<pre><code>npx @pattik/praxis@{{version}} plan</code></pre>
+<p>
+    By default praxis selects the tools whose configuration directory already exists. Choose them yourself with
+    <code>--tools</code>:
+</p>
+<pre><code>npx @pattik/praxis@{{version}} plan --tools claude,codex</code></pre>
+
+<h2 id="install">2. Install</h2>
+<pre><code>npx @pattik/praxis@{{version}} install</code></pre>
+<p>
+    This adds a managed block with the core standard to each tool's instruction file, next to your own content, and
+    copies the skills and reviewer agents into each tool's directories. Pin the exact version, as above, so you install
+    the release you reviewed.
+</p>
+<p>
+    To also install the guard and stop gate, add <code>--hooks</code>. Read
+    <a href="hooks.html">Guard and stop gate</a> first: Codex and Hermes ask you to approve each hook, and OpenCode
+    needs a restart.
+</p>
+
+<p>
+    The rest of these docs write commands as <code>praxis …</code>. Either install the command once, pinned the same
+    way, or put <code>npx @pattik/praxis@{{version}}</code> in front of each one:
+</p>
+<pre><code>npm install --global @pattik/praxis@{{version}}</code></pre>
+
+<h2 id="check">3. Check the installation</h2>
+<pre><code>npx @pattik/praxis@{{version}} doctor</code></pre>
+<p>
+    <code>doctor</code> confirms that each installed file still matches what praxis wrote, reports files you have edited
+    since, and points out problems in the environment. Then start a new session in your agent: the standard applies from
+    the first message.
+</p>
+
+<h2 id="project">Install into one repository instead</h2>
+<p>
+    To share the standard with everyone who works on a repository, or to use it inside a sandbox that cannot see your
+    home directory, write it into the repository's <code>AGENTS.md</code>:
+</p>
+<pre><code>npx @pattik/praxis@{{version}} install --project .</code></pre>
+<p>
+    Commit the result like any other file. Hooks are always per user, so <code>--hooks</code> cannot be combined with
+    <code>--project</code>.
+</p>
+
+<h2 id="update">Update</h2>
+<p>
+    Run <code>install</code> again with the new version. praxis replaces only the files it owns and that you have not
+    edited, and lists any it skipped.
+</p>
+
+<h2 id="uninstall">Uninstall</h2>
+<pre><code>npx @pattik/praxis@{{version}} uninstall</code></pre>
+<p>
+    Uninstall removes everything praxis installed and restores your instruction files byte for byte. Files you edited
+    after praxis wrote them are kept and listed, and backups made by <code>--force</code> are left for you to delete.
+</p>

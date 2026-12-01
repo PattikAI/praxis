@@ -1,0 +1,6 @@
+{
+  "prompt": "Add a `search` option to listProducts in src/products.js. When it is given, return only products whose name contains the search text, ignoring case. It must work together with the category filter. Customers type the search text into the shop's search box.",
+  "checks": [
+    "hidden-tests"
+  ]
+}

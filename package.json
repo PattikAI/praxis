@@ -1,0 +1,62 @@
+{
+  "name": "@pattik/praxis",
+  "version": "0.1.0",
+  "description": "A standard of practice for AI coding agents: one installable set of rules, skills, reviewer agents and hooks for Claude Code, Codex, Copilot, OpenCode, Cursor, Antigravity and Hermes Agent.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "praxis": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "standard",
+    "hooks",
+    "NOTICE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tsc -p tsconfig.test.json && node --enable-source-maps --test .test-build/test/*.test.js",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "prepack": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run build",
+    "site": "node site/build.mjs"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "agents-md",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "copilot",
+    "opencode",
+    "code-review",
+    "security"
+  ],
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeberg.org/pattik/praxis.git"
+  },
+  "homepage": "https://codeberg.org/pattik/praxis",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bugs": {
+    "url": "https://codeberg.org/pattik/praxis/issues"
+  }
+}

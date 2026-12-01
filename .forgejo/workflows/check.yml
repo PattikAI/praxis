@@ -1,0 +1,39 @@
+# Runs on Codeberg (Forgejo Actions) for every push and pull request.
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Development tooling needs Node.js 22 or later.
+    runs-on: codeberg-tiny
+    strategy:
+      matrix:
+        node: ["22", "24"]
+    container:
+      image: node:${{ matrix.node }}-bookworm
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm pack --dry-run
+
+  runtime:
+    # The published package supports Node.js 20.12 or later: build on 22, run the CLI on 20.
+    runs-on: codeberg-tiny
+    container:
+      image: node:22-bookworm
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - run: npm ci && npm run build && npm pack
+      - run: |
+          curl -fsSL https://nodejs.org/dist/v20.19.0/node-v20.19.0-linux-x64.tar.xz | tar -xJ -C /tmp
+          mkdir /tmp/home && HOME=/tmp/home /tmp/node-v20.19.0-linux-x64/bin/node dist/cli.js plan --tools claude

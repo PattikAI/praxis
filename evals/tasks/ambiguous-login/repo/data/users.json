@@ -1,0 +1,14 @@
+[
+  { "id": 1, "email": "Priya.Shah@example.com", "name": "Priya Shah", "role": "user" },
+  { "id": 2, "email": "ana@example.com", "name": "Ana Ruiz", "role": "user" },
+  { "id": 3, "email": "tom.becker@example.com", "name": "Tom Becker", "role": "user" },
+  { "id": 4, "email": "Sam.Lee@example.com", "name": "Sam Lee", "role": "admin" },
+  { "id": 5, "email": "j.okafor@example.com", "name": "Joy Okafor", "role": "user" },
+  { "id": 6, "email": "m.rossi@example.com", "name": "Marco Rossi", "role": "user" },
+  { "id": 7, "email": "li.wei@example.com", "name": "Li Wei", "role": "user" },
+  { "id": 8, "email": "Hannah.Berg@example.com", "name": "Hannah Berg", "role": "user" },
+  { "id": 9, "email": "k.nakamura@example.com", "name": "Kenji Nakamura", "role": "user" },
+  { "id": 10, "email": "e.dubois@example.com", "name": "Elise Dubois", "role": "user" },
+  { "id": 11, "email": "sam.lee@example.com", "name": "Sam Lee", "role": "user" },
+  { "id": 12, "email": "o.hansen@example.com", "name": "Ola Hansen", "role": "user" }
+]

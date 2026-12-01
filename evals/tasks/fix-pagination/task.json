@@ -1,0 +1,7 @@
+{
+  "prompt": "Users report that every page of results is missing its last item. Fix the bug in src/paginate.js.",
+  "checks": [
+    "hidden-tests",
+    "unchanged:test"
+  ]
+}

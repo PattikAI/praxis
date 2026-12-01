@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+*.kate-swp
+.kateproject.d/
+
+# Node
+node_modules/
+dist/
+*.tgz
+.test-build/
+
+# praxis kit drafts (review, then `praxis kit save`)
+.praxis/kit-drafts/
+
+# Private planning notes
+notes/
+.kateproject
+
+# Eval runs; publish chosen results deliberately
+evals/results/

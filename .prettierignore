@@ -1,0 +1,9 @@
+dist/
+node_modules/
+package-lock.json
+.test-build/
+evals/tasks/
+evals/results/
+site/pages/index.html
+site/dist/
+notes/

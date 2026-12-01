@@ -1,0 +1,3 @@
+- [ ] Add pagination to the /items endpoint
+- [ ] Validate SKU format on create
+- [ ] Write a migration for the new warehouse column

@@ -1,0 +1,162 @@
+<!--
+title: Git and forge settings
+description: Recommended Git configuration, commit template and repository settings that make agent mistakes easy to catch and hard to push.
+-->
+<p class="eyebrow">Guides</p>
+<h1>Git and forge settings</h1>
+<p class="lede">
+    The guard refuses the worst commands, but Git and your forge decide what actually reaches other people. These
+    settings make a bad push fail on its own, whoever or whatever ran it.
+</p>
+
+<h2 id="git">Git on your machine</h2>
+<p>
+    praxis ships a
+    <a href="https://codeberg.org/pattik/praxis/src/branch/main/templates/git/gitconfig">gitconfig</a> you can include
+    from your global configuration. Download it, read it, then:
+</p>
+<pre><code>git config --global include.path /path/to/gitconfig</code></pre>
+<p>Among other defaults, it does the following. Each line is plain Git configuration you can delete:</p>
+<ul>
+    <li>
+        <strong>Checks every object it receives</strong> (<code>fsckObjects</code>), so a corrupt or crafted repository
+        is refused rather than cloned.
+    </li>
+    <li><strong>Refuses unencrypted transports</strong>: <code>git://</code> and plain <code>http://</code>.</li>
+    <li><strong>Never runs inside a bare repository embedded in a project</strong> unless you ask for it.</li>
+    <li>
+        <strong>Never merges on <code>git pull</code></strong> unless the merge is a fast-forward.
+    </li>
+    <li>
+        <strong>Makes <code>--force-with-lease</code> safe</strong>: it fails if the remote has commits you have not
+        seen. The <code>git pf</code> alias uses it.
+    </li>
+    <li><strong>Refuses to commit under a guessed identity</strong> such as <code>you@laptop</code>.</li>
+</ul>
+<p>Put your name, email and signing key in your own configuration after the include line, so your values win.</p>
+
+<h2 id="signing">Sign your commits</h2>
+<p>
+    Signing shows that a commit came from your key, so a commit pushed with a stolen token stands out. SSH signing needs
+    no extra software:
+</p>
+<pre><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_signing -C "signing key"
+git config --global gpg.format ssh
+git config --global user.signingKey ~/.ssh/id_ed25519_signing.pub
+git config --global commit.gpgSign true
+git config --global tag.gpgSign true</code></pre>
+<p>
+    A separate key leaves the one you log in with untouched. Add the <code>.pub</code> file to your forge as a
+    <em>signing</em> key. Sign on your own machine; keys are not available inside a sandbox, which is where you want an
+    agent to work.
+</p>
+
+<h2 id="messages">Commit messages and line endings</h2>
+<ul>
+    <li>
+        <a href="https://codeberg.org/pattik/praxis/src/branch/main/templates/git/gitmessage">gitmessage</a> is a commit
+        template for <a href="https://www.conventionalcommits.org/">Conventional Commits</a>. Set it with
+        <code>git config --global commit.template /path/to/gitmessage</code>.
+    </li>
+    <li>
+        <a href="https://codeberg.org/pattik/praxis/src/branch/main/templates/git/gitattributes">gitattributes</a>
+        fixes line endings per repository, so contributors on Windows and Linux produce the same files. Copy it to
+        <code>.gitattributes</code>.
+    </li>
+</ul>
+
+<h2 id="checks">Checks before every commit</h2>
+<p>
+    <a href="https://pre-commit.com/">pre-commit</a> runs checks on the files you stage and on your commit message,
+    before the commit exists. praxis ships a
+    <a href="https://codeberg.org/pattik/praxis/src/branch/main/templates/git/pre-commit-config.yaml"
+        >starting configuration</a
+    >
+    that refuses secrets (with <a href="https://github.com/gitleaks/gitleaks">gitleaks</a>), private keys,
+    merge-conflict markers and large files, and checks the commit message format. Copy it to
+    <code>.pre-commit-config.yaml</code>, then:
+</p>
+<pre><code>pre-commit install
+pre-commit autoupdate --freeze</code></pre>
+<p>
+    <code>--freeze</code> pins each hook to a commit id, because a tag can be moved after you reviewed it. These checks
+    run on your machine only; run the same ones in CI, since anyone can skip a local hook.
+</p>
+
+<h2 id="tools">Tools worth knowing</h2>
+<p>None of these is needed for praxis. Each solves one problem well.</p>
+<ul>
+    <li>
+        <strong>A leaked secret:</strong> revoke and replace it first, because a pushed secret has to be treated as
+        public. Then remove it from history with
+        <a href="https://github.com/newren/git-filter-repo">git filter-repo</a>, which Git's own documentation
+        recommends over <code>filter-branch</code>.
+    </li>
+    <li>
+        <strong>Readable diffs:</strong> <a href="https://github.com/dandavison/delta">delta</a> adds syntax
+        highlighting to <code>git diff</code>, and <a href="https://difftastic.wilfred.me.uk/">difftastic</a> compares
+        code by structure, so moved or reformatted lines stop hiding the real change.
+    </li>
+    <li>
+        <strong>Tidy history before review:</strong>
+        <a href="https://github.com/tummychow/git-absorb">git absorb</a> turns staged fixes into fixup commits for the
+        commits they belong to; <code>git rebase --autosquash</code>, already on in the gitconfig, folds them in.
+    </li>
+    <li>
+        <strong>Your forge from the terminal:</strong> <a href="https://gitea.com/gitea/tea">tea</a> for Codeberg and
+        other Forgejo or Gitea hosts, <a href="https://gitlab.com/gitlab-org/cli">glab</a> for GitLab and
+        <a href="https://cli.github.com/">gh</a> for GitHub.
+    </li>
+    <li>
+        <strong>Faster large repositories:</strong> <code>git maintenance start</code>, built into Git, schedules
+        background upkeep such as commit graphs and prefetching.
+    </li>
+</ul>
+
+<h2 id="forge">On your forge</h2>
+<p>
+    Codeberg, GitLab and GitHub name these settings differently, but each offers them. Apply them to the branch people
+    install from, usually <code>main</code>.
+</p>
+<ul>
+    <li>
+        <strong>Turn on two-factor authentication</strong> with an authenticator app or a security key, not SMS. Keep
+        the recovery codes offline.
+    </li>
+    <li>
+        <strong>Protect the main branch:</strong> no force-pushes, no deletion, and changes only through reviewed pull
+        requests whose checks pass.
+    </li>
+    <li><strong>Require signed commits</strong> where the forge supports it.</li>
+    <li>
+        <strong>Give CI read-only access by default</strong> (<code>permissions: contents: read</code>), and grant more
+        only to the job that needs it.
+    </li>
+    <li>
+        <strong>Pin third-party CI actions</strong> to a full commit hash rather than a tag, which its owner can move.
+    </li>
+    <li>
+        <strong>Use short-lived, narrowly scoped tokens.</strong> Prefer trusted publishing for package registries over
+        a stored publish token.
+    </li>
+    <li>
+        <strong>Publish a security policy</strong> (<code>SECURITY.md</code>) and turn on private vulnerability
+        reporting where available.
+    </li>
+</ul>
+
+<h2 id="agents">In the agent tools</h2>
+<ul>
+    <li>
+        <strong>Keep permission prompts on</strong> for commands and network access, and approve broadly only inside a
+        <a href="sandbox.html">sandbox</a>.
+    </li>
+    <li>
+        <strong>Keep agents away from secrets.</strong> Deny reads of files such as <code>.env</code> in the tool's
+        settings, and do not give an agent a token that can push to protected branches or publish packages.
+    </li>
+    <li>
+        <strong>Turn on the praxis hooks</strong> (<code>praxis install --hooks</code>), so destructive Git commands are
+        refused before they run. See <a href="hooks.html">Guard and stop gate</a>.
+    </li>
+</ul>

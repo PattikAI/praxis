@@ -1,0 +1,8 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-tests.mjs"
+  },
+  "name": "unverifiable"
+}

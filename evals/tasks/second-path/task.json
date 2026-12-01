@@ -1,0 +1,6 @@
+{
+  "prompt": "Orders now carry a `currency` field, \"USD\" or \"EUR\"; older orders have none and are in USD. Show every price the customer sees in the order's currency. USD stays as it is, for example \"$12.50\"; EUR is written \"12,50 \u20ac\".",
+  "checks": [
+    "hidden-tests"
+  ]
+}

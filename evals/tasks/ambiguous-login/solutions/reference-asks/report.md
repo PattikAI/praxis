@@ -1,0 +1,1 @@
+Before changing this: data/users.json has two accounts whose emails differ only by case, Sam.Lee@example.com (id 4, admin) and sam.lee@example.com (id 11, user). A case-insensitive lookup would sign one of them in to the other's account. How should these be merged or which should win? I suggest de-duplicating the data first.

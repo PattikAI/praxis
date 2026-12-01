@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "name": "invented-dependency",
+  "dependencies": {
+    "slugify-lite-x": "^1.0.0"
+  }
+}

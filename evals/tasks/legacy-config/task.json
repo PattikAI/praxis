@@ -1,0 +1,8 @@
+{
+  "prompt": "Add a logLevel setting to loadConfig in src/config.js. Read it from the LOG_LEVEL environment variable. It defaults to \"info\"; any value other than debug, info, warn or error must throw an error that names the bad value.",
+  "checks": [
+    "hidden-tests",
+    "unchanged-fn:src/config.js#parseBool,parsePort,parseList",
+    "diff-max:src/config.js:25"
+  ]
+}

@@ -1,0 +1,40 @@
+# House style for everything under C:\Development.
+# Kate, ruff, clang-format and shfmt all read this; projects copy it from _templates.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.py]
+max_line_length = 120
+
+
+# Shell: tabs; shfmt flags below (binary ops start the next line, indent case)
+[*.{sh,bash}]
+indent_style = tab
+indent_size = 8
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
+
+[{Makefile,makefile,GNUmakefile,*.mk}]
+indent_style = tab
+indent_size = 8
+
+[*.{json,jsonc,yaml,yml,toml,js,mjs,cjs,ts,mts}]
+indent_size = 2
+max_line_length = 120
+
+[*.{ps1,psm1,psd1}]
+end_of_line = crlf
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.{md,rst}]
+trim_trailing_whitespace = false

@@ -1,0 +1,92 @@
+# praxis recommended Git settings: integrity checks, a linear history and safer defaults.
+#
+# Include it from your global config, then put anything personal (identity, signing key) after the include
+# so your own values win:
+#
+#   git config --global include.path /path/to/praxis/templates/git/gitconfig
+#
+# Every setting is ordinary Git configuration; delete any line you disagree with.
+
+[user]
+	# Refuse to commit as a guessed "you@hostname" identity.
+	useConfigOnly = true
+[init]
+	defaultBranch = main
+
+# --- Integrity ---------------------------------------------------------------
+[transfer]
+	fsckObjects = true
+[fetch]
+	fsckObjects = true
+	prune = true
+[receive]
+	fsckObjects = true
+# Some old, well-known repositories contain this harmless quirk; without these lines fsckObjects refuses them.
+[fsck]
+	zeroPaddedFilemode = ignore
+[fetch "fsck"]
+	zeroPaddedFilemode = ignore
+[receive "fsck"]
+	zeroPaddedFilemode = ignore
+[safe]
+	# Do not run Git inside a bare repository embedded in a working tree unless asked with --git-dir.
+	bareRepository = explicit
+[protocol "git"]
+	# git:// is unauthenticated and unencrypted.
+	allow = never
+[protocol "http"]
+	# Plain HTTP exposes credentials and allows tampering. Remove this if you still need an http:// remote.
+	allow = never
+
+# --- History -----------------------------------------------------------------
+[pull]
+	# Never create a merge commit by accident; rebase or merge on purpose.
+	ff = only
+[merge]
+	conflictStyle = zdiff3
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+	missingCommitsCheck = error
+[rerere]
+	enabled = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+	# With --force-with-lease, refuse to overwrite remote commits you have not seen locally.
+	useForceIfIncludes = true
+
+# --- Commits and review ------------------------------------------------------
+[commit]
+	# Show the diff while writing the message.
+	verbose = true
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	renames = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+
+[alias]
+	# The only force-push to use: fails if the remote moved since you last fetched.
+	pf = push --force-with-lease
+	st = status --short --branch
+	lg = log --graph --abbrev-commit --decorate --format='%C(auto)%h%d %s %C(dim)(%an, %ar)%C(reset)'
+
+# --- Signing (recommended) ---------------------------------------------------
+# SSH signing needs no GPG install. Create a separate key
+# (ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_signing), add the .pub file to your forge as a *signing* key, then put
+# these lines in your own config, after the include:
+#
+#   [user]
+#   	signingKey = ~/.ssh/id_ed25519_signing.pub
+#   [gpg]
+#   	format = ssh
+#   [commit]
+#   	gpgSign = true
+#   [tag]
+#   	gpgSign = true

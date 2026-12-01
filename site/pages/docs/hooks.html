@@ -1,0 +1,125 @@
+<!--
+title: Guard and stop gate
+description: Install the praxis guard, which refuses destructive commands, and the stop gate, which keeps an agent working until a repository's checks pass.
+-->
+<p class="eyebrow">Guides</p>
+<h1>Guard and stop gate</h1>
+<p class="lede">
+    Prose shapes what an agent tends to do. Hooks decide what it can do. praxis registers its hooks with every selected
+    tool that supports them.
+</p>
+
+<h2 id="install">Install the hooks</h2>
+<pre><code>npx @pattik/praxis@{{version}} install --hooks</code></pre>
+<div class="table">
+    <table>
+        <thead>
+            <tr>
+                <th>Tool</th>
+                <th>Registered in</th>
+                <th>Before you rely on it</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Claude Code</td>
+                <td><code>~/.claude/settings.json</code></td>
+                <td>Nothing further</td>
+            </tr>
+            <tr>
+                <td>OpenAI Codex</td>
+                <td><code>~/.codex/hooks.json</code></td>
+                <td>Trust the hooks with <code>/hooks</code> in Codex. Changed hooks need trusting again.</td>
+            </tr>
+            <tr>
+                <td>GitHub Copilot CLI</td>
+                <td><code>~/.copilot/hooks/praxis.json</code></td>
+                <td>Nothing further</td>
+            </tr>
+            <tr>
+                <td>Cursor / Grok Build</td>
+                <td><code>~/.cursor/hooks.json</code></td>
+                <td>Nothing further; Cursor reloads hooks automatically</td>
+            </tr>
+            <tr>
+                <td>OpenCode</td>
+                <td><code>~/.config/opencode/plugins/praxis.js</code></td>
+                <td>Restart OpenCode. Works with plugin API v1 (1.18.29 and later) and v2.</td>
+            </tr>
+            <tr>
+                <td>Google Antigravity</td>
+                <td><code>~/.gemini/config/hooks.json</code></td>
+                <td>Nothing further</td>
+            </tr>
+            <tr>
+                <td>Hermes Agent</td>
+                <td>A marked block in <code>~/.hermes/config.yaml</code></td>
+                <td>Approve each hook when Hermes first asks</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    In shared JSON files praxis adds and removes only its own entries, though the file is rewritten with two-space
+    indentation. It edits a Hermes <code>config.yaml</code> only when it has no <code>hooks:</code> section of its own;
+    otherwise it prints the entries for you to add.
+</p>
+
+<h2 id="guard">The guard</h2>
+<p>Before each shell command or file edit, the guard checks what the agent is about to do and refuses:</p>
+<ul>
+    <li>force-pushes, mirror pushes and other rewrites of shared history;</li>
+    <li><code>reset --hard</code>, forced checkouts and other commands that discard uncommitted work;</li>
+    <li>recursive deletes of the home directory, the filesystem root or the working tree;</li>
+    <li>skipping hooks or verification, and disabling commit signing;</li>
+    <li>
+        running <code>praxis trust</code> or <code>praxis uninstall</code>, and touching praxis's own state from the
+        shell or with edit tools.
+    </li>
+</ul>
+<p>
+    It parses commands the way the tool's shell would, POSIX or PowerShell, including quoting,
+    <code>sh -c</code> wrappers and command substitution. When it cannot read its input, it refuses rather than allows.
+    The agent sees the reason and is told to ask you to run the command yourself if you really meant it.
+</p>
+
+<h2 id="offer">The kit offer</h2>
+<p>
+    In Claude Code, Codex, Copilot CLI and Antigravity, a third hook tells the agent at the start of a session which of
+    your <a href="kits.html">kits</a> the project does not have yet, so it can ask whether you want them. It only reads
+    your kit list and adds nothing to the project.
+</p>
+
+<h2 id="gate">The stop gate</h2>
+<p>
+    With hooks installed, the agent cannot end its turn while a trusted repository's checks fail. Create
+    <code>.praxis/checks.json</code> in the repository:
+</p>
+<pre><code>{ "commands": ["npm run lint", "npm test"] }</code></pre>
+<p>Then, at your own terminal in that repository:</p>
+<pre><code>praxis trust</code></pre>
+<p>
+    <code>trust</code> shows the commands and asks you to confirm. It refuses when no person is at the keyboard, so an
+    agent cannot approve its own commands. The gate runs a checks file only if its exact contents are trusted: cloning a
+    repository never makes it run commands, and any change to the file revokes the trust.
+</p>
+<p>
+    When the checks fail, the agent receives their output and is asked to fix the cause. After three blocked attempts in
+    a session the gate lets the agent stop and tells you, so a broken check cannot trap it in a loop.
+</p>
+
+<h2 id="report">See what the hooks did</h2>
+<pre><code>praxis report</code></pre>
+<p>
+    Shows what the guard refused in the last week, by category, and how often the stop gate kept an agent working and
+    whether the checks then passed, by tool and project. The log behind it stays on your machine and records categories
+    only, never commands.
+</p>
+
+<div class="callout">
+    <p>
+        <strong>These hooks are not a sandbox.</strong> They deter a cooperative agent that makes mistakes or meets
+        injected instructions. An agent with unrestricted shell access can still write files through other programs. For
+        untrusted work, <a href="sandbox.html">run the agent in a sandbox</a>.
+    </p>
+</div>
