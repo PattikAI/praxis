@@ -37,7 +37,7 @@ npx @pattik/praxis@0.1.0 doctor     # check the installation
 | Core standard   | 38 rules with stable IDs, such as `SEC-1`, in tagged sections: `<approach>`, `<engineering>`, `<security>`, `<verification>`, `<review>`, `<writing>`, `<conduct>`            | A managed block in each tool's user instruction file, next to your own content      |
 | Skills          | `praxis-clarify`, `praxis-constraints`, `praxis-debug`, `praxis-verify`, `praxis-review`, `praxis-security-review`, `praxis-dependencies`, `praxis-writing`, `praxis-capture` | Each tool's skills directory, in the [Agent Skills](https://agentskills.io/) format |
 | Reviewer agents | `praxis-reviewer` and `praxis-security-reviewer`, read-only, in each tool's own format                                                                                        | Each tool's agents directory                                                        |
-| Hooks (opt-in)  | A guard that refuses destructive commands, and a stop gate that keeps the agent working until a repository's checks pass                                                      | Every supported tool                                                                |
+| Hooks (opt-in)  | A guard that refuses destructive commands, a stop gate that keeps the agent working until a repository's checks pass, and a session-start kit offer                           | Every supported tool                                                                |
 
 The core is always loaded, so it is kept short. The skills load only when a task needs them.
 
@@ -213,7 +213,7 @@ Configure it deliberately:
   (`sbx secret set github --command 'gh auth token'`), and turn off SSH-agent forwarding unless you need
   it (see `sbx run --help`).
 - **Keep MCP servers remote or inside the sandbox.** Local stdio MCP servers run on the host.
-- **Sign commits from the host.** GPG keys are not available inside the sandbox.
+- **Sign commits from the host.** Your signing keys are not available inside the sandbox.
 
 User-level praxis files and hooks are not imported into a sandbox, so install the standard per project with
 `--project`. The sandbox supplies the isolation that the praxis hooks only approximate.
