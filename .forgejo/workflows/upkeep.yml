@@ -1,0 +1,34 @@
+# Runs on Codeberg (Forgejo Actions) once a week, with no commit behind it.
+#
+# Codeberg has no update bot, so this job is how out-of-date or vulnerable development tooling gets
+# noticed: it fails, and Codeberg sends the failure to the repository's owner. It changes nothing.
+name: upkeep
+
+on:
+  schedule:
+    - cron: "37 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The full check on the current Node.js, so a new release that breaks praxis shows up.
+    runs-on: codeberg-tiny
+    container:
+      image: node:24-bookworm
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - run: npm ci
+      - run: npm run check
+
+  audit:
+    # Known vulnerabilities in the locked development tooling. The published package has no
+    # dependencies of its own.
+    runs-on: codeberg-tiny
+    container:
+      image: node:24-bookworm
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - run: npm audit --audit-level=moderate
