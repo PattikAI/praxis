@@ -14,11 +14,16 @@ First public release, planned as installer 0.1.0 with standard 1.0.0-draft.1.
 
 ### Standard 1.0.0-draft.1
 
-- Added the core standard: 38 rules in seven sections (approach, engineering, security, verification,
+- Added the core standard: 39 rules in seven sections (approach, engineering, security, verification,
   review, writing, conduct), each with its reason and a stable ID.
 - Added nine skills: praxis-clarify, praxis-constraints, praxis-debug, praxis-dependencies, praxis-verify,
   praxis-review, praxis-security-review, praxis-writing and praxis-capture.
 - Added two read-only reviewer agents: praxis-reviewer and praxis-security-reviewer.
+- Added WRI-6, a diagram convention: Mermaid source kept in Markdown, one question per diagram, an action
+  on every arrow, proposed behavior marked apart from implemented behavior, and a table for exact values.
+  The praxis-writing skill carries the procedure. Evidence: GitHub and Obsidian document that they render
+  `mermaid` code blocks, so the source stays editable and diffable where it is read. No evaluation covers
+  this rule yet.
 - Evidence: sources are listed in NOTICE. The first evaluation pilot shows the harness works but not yet that
   the standard changes outcomes; see the evaluations page before relying on it.
 
